@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Prediction LSTM</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+
+<h2>📈 Stock Price Prediction using LSTM</h2>
+<p><b>EMSI 2023/2024</b></p>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Epochs</label>
+        <input type="number" name="epochs" value="60" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Batch Size</label>
+        <input type="number" name="batch_size" value="32" class="form-control">
+    </div>
+
+    <button class="btn btn-primary">Train & Predict</button>
+</form>
+
+{% if message %}
+<div class="alert alert-success mt-4">{{ message }}</div>
+{% endif %}
+
+{% if plot_url %}
+<img src="{{ url_for('static', filename=plot_url) }}" class="img-fluid mt-4">
+{% endif %}
+
+{% if table %}
+<h4 class="mt-4">Prediction Table</h4>
+{{ table | safe }}
+{% endif %}
+
+</body>
+</html>
